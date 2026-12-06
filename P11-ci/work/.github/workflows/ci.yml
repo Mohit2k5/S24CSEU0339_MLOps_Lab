@@ -1,11 +1,4 @@
 name: CI
-true:
-  push:
-    branches:
-    - main
-  pull_request:
-    branches:
-    - main
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -24,3 +17,11 @@ jobs:
       run: python -c "import yaml, pathlib; yaml.safe_load(pathlib.Path('config.yaml').read_text())"
     - name: Check the model can be imported
       run: python -c "import orders; print(orders.minutes_per_km(30, 10))"
+'on':
+  push:
+    branches:
+    - main
+    - develop
+  pull_request:
+    branches:
+    - main
